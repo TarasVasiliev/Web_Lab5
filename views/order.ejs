@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <%- include('./partials/head.ejs') %>
+</head>
+<body>
+  <%- include('./partials/nav.ejs') %>
+  <div class="container">
+    <h2>Деталі замовлення</h2>
+    <div class="student-details">
+      <p><strong>Товар:</strong> <%= order.productName %></p>
+      <p><strong>Сума:</strong> <%= order.orderSum %> грн</p>
+      <p><strong>Фірма-клієнт:</strong> <%= order.clientCompany %></p>
+      <p><strong>Замовник (Прізвище):</strong> <%= order.customerSurname %></p>
+      <p><strong>Співробітник (Прізвище):</strong> <%= order.employeeSurname %></p>
+      <br>
+      <a href="/edit/<%= order._id %>" style="padding: 0.5rem 1rem; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px;">Редагувати</a>
+    </div>
+  </div>
+  <%- include('./partials/footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <%- include('./partials/head.ejs') %>
+</head>
+<body>
+  <%- include('./partials/nav.ejs') %>
+  <div class="container">
+    <h2>Додати нове замовлення</h2>
+    <form action="/add-order" method="POST">
+      <label>Прізвище співробітника:</label>
+      <input type="text" name="employeeSurname" required placeholder="Введіть прізвище">
+      
+      <label>Сума замовлення (грн):</label>
+      <input type="number" step="0.01" name="orderSum" required placeholder="0.00">
+      
+      <label>Найменування товару:</label>
+      <input type="text" name="productName" required placeholder="Назва товару">
+      
+      <label>Назва фірми-клієнта:</label>
+      <input type="text" name="clientCompany" required placeholder="Компанія">
+      
+      <label>Прізвище замовника:</label>
+      <input type="text" name="customerSurname" required placeholder="Введіть прізвище">
+      
+      <button type="submit">Додати</button>
+    </form>
+  </div>
+  <%- include('./partials/footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./partials/head.ejs') %>
+</head>
+<body>
+  <%- include('./partials/nav.ejs') %>
+  <div class="container">
+    <h1>Orders List</h1>
+    <% if (orders.length > 0) { %>
+      <% orders.forEach(order => { %>
+        <div class="student-list-item"> <a href="#" class="delete-btn" data-id="<%= order._id %>">🗑️</a>
+          <a href="/orders/<%= order._id %>">
+            <h3><%= order.productName %> (<%= order.orderSum %> UAH)</h3>
+            <p>Client: <%= order.clientCompany %> | Employee: <%= order.employeeSurname %></p>
+          </a>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p>No orders found. <a href="/add-order">Add a new order?</a></p>
+    <% } %>
+  </div>
+
+  <script>
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('delete-btn')) {
+        e.preventDefault();
+        const id = e.target.dataset.id;
+        if (confirm('Are you sure you want to delete this order?')) {
+          fetch(`/orders/${id}`, { method: 'DELETE' })
+            .then(() => window.location.reload())
+            .catch(err => console.log(err));
+        }
+      }
+    });
+  </script>
+  <%- include('./partials/footer.ejs') %>
+</body>
+</html>
